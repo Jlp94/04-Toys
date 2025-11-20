@@ -1,0 +1,163 @@
+<div class="container">
+  <div class="row my-2">
+    <!-- Form   -->
+    <div class="col-md-6">
+      <form [formGroup]="formToy" >
+        <div class="form-floating mb-3">
+          <input
+            formControlName="nombre"
+            id="nombre"
+            placeholder="Nombre"
+            type="text"
+            class="form-control"
+            required>
+          <label for="nombre">Nombre</label>
+          @if (nombre && nombre.invalid && (nombre?.dirty || nombre?.touched)) {
+            <div class="text-danger">
+              @if (nombre.errors && nombre.errors['required']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Nombre is required
+              }
+              @if (nombre.errors && nombre.errors['minlength']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Nombre must be at least 3 characters long
+              }
+              @if (nombre.errors && nombre.errors['notOnlyWhiteSpace']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Nombre must not be only white space
+              }
+              @if (nombre.errors && nombre.errors['forbiddenNames']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                {{ nombre.errors['forbiddenNames'].value }} is not allowed
+              }
+            </div>
+          }
+        </div>
+        <div class="form-floating mb-3">
+          <input
+            formControlName="categoria"
+            id="categoria"
+            placeholder="Categoría"
+            type="text"
+            class="form-control"
+            required>
+          <label for="categoria">Categoría</label>
+          @if (categoria && categoria.invalid && (categoria?.dirty || categoria?.touched)) {
+            <div class="text-danger">
+              @if (categoria.errors && categoria.errors['required']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Categoría is required
+              }
+              @if (categoria.errors && categoria.errors['minlength']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Categoría must be at least 3 characters long
+              }
+              @if (categoria.errors && categoria.errors['notOnlyWhiteSpace']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Categoría must not be only white space
+              }
+              @if (categoria.errors && categoria.errors['forbiddenNames']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                {{ categoria.errors['forbiddenNames'].value }} is not allowed
+              }
+            </div>
+          }
+        </div>
+        <div class="form-floating mb-3">
+          <input
+            formControlName="imagen"
+            type="text"
+            class="form-control"
+            id="imagen"
+            placeholder="Imagen"
+            required>
+          <label for="imagen">Imagen</label>
+          @if (imagen && imagen.invalid && (imagen?.dirty || imagen?.touched)) {
+            <div class="text-danger">
+              @if (imagen.errors && imagen.errors['required']) {
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Imagen is required
+              }
+            </div>
+          }
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-floating mb-3">
+              <input formControlName="edadMinima"
+                     type="number"
+                     class="form-control"
+                     id="edadMinima"
+                     placeholder="Edad mínima" required>
+              <label for="edadMinima">Edad mínima</label>
+              @if (edadMinima && edadMinima.invalid && (edadMinima?.dirty || edadMinima?.touched)) {
+                <div class="text-danger">
+                  @if (edadMinima.errors && edadMinima.errors['required']) {
+                    Edad mínima is required
+                  }
+                  @if (edadMinima.errors && edadMinima.errors['min']) {
+                    Age cannot be a negative thing
+                  }
+                  @if (edadMinima.errors && edadMinima.errors['max']) {
+                    +18 is the maximum age
+                  }
+                </div>
+              }
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-floating mb-3">
+              <input formControlName="precio"
+                     type="number"
+                     class="form-control"
+                     id="precio"
+                     placeholder="Precio" required>
+              <label for="precio">Precio</label>
+              @if (precio && precio.invalid && (precio?.dirty || precio?.touched)) {
+                <div class="text-danger">
+                  @if (precio.errors && precio.errors['required']) {
+                    Precio is required
+                  }
+                  @if (precio.errors && precio.errors['min']) {
+                    The price cannot be negative
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-success" type="submit" [disabled]="formToy.invalid" (click)="onSubmit()">Save</button>
+      </form>
+
+    </div>
+    <!--  Preview  -->
+    <div class="col-md-6">
+      <div class="container p-5">
+        <div class="card shadow-sm" style="width: 20rem;">
+          <img class="card-img-top" [src]="imagen? imagen.value : imgNotFound" [alt]="nombre?.value"/>
+          <div class="card-body">
+            <h4 class="card-title">{{ nombre ? nombre.value : 'Nombre' }}</h4>
+            <p class="card-text">{{ categoria ? categoria.value : 'Categoría' }}</p>
+            <p class="card-text">{{ precio ? (precio.value | currency: 'EUR') : 'Precio' }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash3-fill"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+              </div>
+            <small class="badge px-2 py-2 ms-3" [ngClass]="{
+                  'bg-danger': edadMinima?.value >= 18,
+            'bg-warning':edadMinima?.value > 12 && edadMinima?.value < 18,
+            'bg-primary':edadMinima?.value > 7 && edadMinima?.value < 13,
+             'bg-success':edadMinima?.value <= 7
+            }"> +{{ edadMinima ? edadMinima.value : 'Edad mínima' }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

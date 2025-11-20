@@ -1,0 +1,82 @@
+@if (toyResponse){
+  <div class="container d-flex flex-column justify-content-start">
+    <div class="row">
+      <div class="d-flex justify-content-between">
+        <h2 class="display-6 ms-4">Toy List</h2>
+        <button routerLink="/toy-edit" class="btn btn-outline-success my-2 me-4">Add Toy</button>
+      </div>
+    </div>
+    <div class="row ms-4">
+      <div class="col-md-6 ">
+        <form>
+          <div class="input-group mb-3">
+            <input type="text" class="form-control rounded-start-5" placeholder="Search toy" [(ngModel)]="search" name="searchTerm">
+            <button class="btn btn-outline-secondary rounded-end-5" type="submit" (click)="searchToys()"><i class="bi bi-search"></i> </button>
+          </div>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <p class="text-center text-secondary">Toys page: {{ toyList().length}}
+          <span class="text-center text-secondary">Total toys: {{ toyResponse.info.total}}</span></p>
+      </div>
+    </div>
+    @if (toyList().length >0){
+      <div class="list-group">
+        @for (toy of toyList(); track toy._id) {
+          <div class="list-group-item list-group-item-action rounded-5 border my-1">
+            <div class="row d-flex justify-content-center align-items-center">
+              <div class="col-md-2 py-3 ">
+                <img [src]="toy.imagen" class="img-fluid rounded-5 " alt="{{toy.nombre}}">
+              </div>
+              <div class="col-md-10 ps-5">
+                <div class="row">
+                  <div class="col-md-8">
+                    <h3 class="card-title mt-3 text-capitalize">{{ toy.nombre }}</h3>
+                    <p class="card-text mt-3 text-capitalize"><strong>Cat:</strong> {{ toy.categoria }}</p>
+                    <p class="card-text mt-3">{{ toy.precio | currency: 'EUR' }}
+                      <small class="badge px-2 py-2 ms-3" [ngClass]="{
+                  'bg-danger': toy.edadMinima >= 18,
+            'bg-warning':toy.edadMinima > 12 && toy.edadMinima < 18,
+            'bg-primary':toy.edadMinima > 7 && toy.edadMinima < 13,
+             'bg-success':toy.edadMinima <= 7
+            }"> +{{ toy.edadMinima }}</small>
+                    </p>
+                  </div>
+                  <div class="col-md-4 d-flex flex-column justify-content-around align-items-center">
+                    <button routerLink="/toy-edit/{{toy._id}}" class="btn btn-outline-primary"><i
+                      class="bi bi-pencil-square"></i> Edit
+                    </button>
+                    <button class="btn btn-outline-danger" (click)="removeToy(toy)"> <i
+                      class="bi bi-trash3-fill"></i> Delete</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }@else {
+      <div class="d-flex flex-column justify-content-center">
+        <h2 class="text-center" >
+          There are no toys with: {{search()}}
+        </h2>
+        <img [src]="noToysFound">
+      </div>
+
+    }
+    @if (show){
+    <div class="d-flex justify-content-center mt-5">
+      <ngb-pagination
+        [collectionSize]="toyResponse.info.total"
+        [pageSize]="9"
+        [(page)]="currentPage"
+        (pageChange)="pageChange($event)"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        [boundaryLinks]="true"
+      />
+    </div>
+    }
+  </div>
+}

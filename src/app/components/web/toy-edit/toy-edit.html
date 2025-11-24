@@ -2,7 +2,7 @@
   <div class="row my-2">
     <!-- Form   -->
     <div class="col-md-6">
-      <form [formGroup]="formToy" >
+      <form [formGroup]="formToy">
         <div class="form-floating mb-3">
           <input
             formControlName="nombre"
@@ -149,15 +149,17 @@
                   <i class="bi bi-pencil-square"></i>
                 </button>
               </div>
-            <small class="badge px-2 py-2 ms-3" [ngClass]="{
+              <small class="badge px-2 py-2 ms-3" [ngClass]="{
                   'bg-danger': edadMinima?.value >= 18,
             'bg-warning':edadMinima?.value > 12 && edadMinima?.value < 18,
             'bg-primary':edadMinima?.value > 7 && edadMinima?.value < 13,
              'bg-success':edadMinima?.value <= 7
             }"> +{{ edadMinima ? edadMinima.value : 'Edad mínima' }}</small>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <app-toast aria-live="polite" aria-atomic="true"></app-toast>
 </div>

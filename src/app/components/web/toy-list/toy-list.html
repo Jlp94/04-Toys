@@ -26,7 +26,7 @@
           <div class="list-group-item list-group-item-action rounded-5 border my-1">
             <div class="row d-flex justify-content-center align-items-center">
               <div class="col-md-2 py-3 ">
-                <img [src]="toy.imagen" class="img-fluid rounded-5 " alt="{{toy.nombre}}">
+                <img [src]="toy.imagen  || imgNotFound" class="img-fluid rounded-5 " alt="{{toy.nombre}}">
               </div>
               <div class="col-md-10 ps-5">
                 <div class="row">
@@ -64,7 +64,7 @@
       </div>
 
     }
-    @if (show){
+    @if (showPagination){
     <div class="d-flex justify-content-center mt-5">
       <ngb-pagination
         [collectionSize]="toyResponse.info.total"
@@ -78,5 +78,6 @@
       />
     </div>
     }
+    <app-toast aria-live="polite" aria-atomic="true"></app-toast>
   </div>
 }

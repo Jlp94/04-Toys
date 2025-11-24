@@ -1,3 +1,5 @@
+import {TemplateRef} from '@angular/core';
+
 export interface ToyApiResponse { // paginado
   juguetes: Juguetes
 }
@@ -25,4 +27,10 @@ export interface ToyMessageResponse {
   message: string
   error: string
   statusCode: number
+}
+
+export interface Toast {
+  message : string;
+  classname?: string;
+  delay?: number;
 }

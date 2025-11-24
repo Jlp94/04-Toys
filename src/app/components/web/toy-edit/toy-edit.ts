@@ -4,13 +4,16 @@ import {Juguete} from '../../../common/interfaces';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {FormValidators} from '../../../validators/FormValidators';
 import {CurrencyPipe, NgClass} from '@angular/common';
+import {Toast} from '../../utils/toast/toast';
+import {ToastService} from '../../../services/toast-service';
 
 @Component({
   selector: 'app-toy-edit',
   imports: [
     CurrencyPipe,
     ReactiveFormsModule,
-    NgClass
+    NgClass,
+    Toast
   ],
   templateUrl: './toy-edit.html',
   styleUrl: './toy-edit.scss',
@@ -18,7 +21,9 @@ import {CurrencyPipe, NgClass} from '@angular/common';
 export class ToyEdit implements OnInit {
   @Input('id') toyId!: string;
   private readonly toyService: ToyService = inject(ToyService);
+  protected readonly toastService = inject(ToastService);
   private readonly formBuilder: FormBuilder = inject(FormBuilder);
+
   imgNotFound = 'https://ih1.redbubble.net/image.1861329778.2941/tst,small,845x845-pad,1000x1000,f8f8f8.jpg';
   formToy: FormGroup = this.formBuilder.group({
     _id: [''], // strings
@@ -45,23 +50,23 @@ export class ToyEdit implements OnInit {
   })
 
   // GETTERS
-  get nombre() {
+  get nombre() : any {
     return this.formToy.get('nombre')
   }
 
-  get categoria() {
+  get categoria() : any {
     return this.formToy.get('categoria')
   }
 
-  get imagen() {
+  get imagen() : any {
     return this.formToy.get('imagen')
   }
 
-  get edadMinima() {
+  get edadMinima() : any {
     return this.formToy.get('edadMinima')
   }
 
-  get precio() {
+  get precio() : any {
     return this.formToy.get('precio')
   }
 
@@ -90,14 +95,23 @@ export class ToyEdit implements OnInit {
   protected onSubmit() {
     if (this.toyId) {
       this.toyService.patchToy(this.formToy.value).subscribe({
-        next: value => console.log(value),
+        next: value => {
+          this.showSuccess(value.message)
+        },
         error: error => console.error(error)
       })
     }else {
       this.toyService.postToy(this.formToy.value).subscribe({
-        next: value => console.log(value),
+        next: value => {
+          this.showSuccess(value.message)
+        },
         error: error => console.error(error)
       })
     }
   }
+
+  showSuccess( message : string) {
+    this.toastService.show({ message, classname: 'bg-success text-light', delay: 3000 });
+  }
+
 }

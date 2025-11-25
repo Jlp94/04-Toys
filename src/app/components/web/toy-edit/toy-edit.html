@@ -135,11 +135,11 @@
     <div class="col-md-6">
       <div class="container p-5">
         <div class="card shadow-sm" style="width: 20rem;">
-          <img class="card-img-top" [src]="imagen? imagen.value : imgNotFound" [alt]="nombre?.value"/>
+          <img class="card-img-top" [src]="imagen.value? imagen.value : imgNotFound" [alt]="nombre?.value"/>
           <div class="card-body">
-            <h4 class="card-title">{{ nombre ? nombre.value : 'Nombre' }}</h4>
-            <p class="card-text">{{ categoria ? categoria.value : 'Categoría' }}</p>
-            <p class="card-text">{{ precio ? (precio.value | currency: 'EUR') : 'Precio' }}</p>
+            <h4 class="card-title">{{ nombre.value ? nombre.value : 'Nombre' }}</h4>
+            <p class="card-text">{{ categoria.value ? categoria.value : 'Categoría' }}</p>
+            <p class="card-text">{{ precio.value ? (precio.value | currency: 'EUR') : 'Precio' }}</p>
             <div class="d-flex justify-content-between align-items-center">
               <div class="btn-group">
                 <button type="button" class="btn btn-sm btn-outline-danger">
@@ -154,7 +154,7 @@
             'bg-warning':edadMinima?.value > 12 && edadMinima?.value < 18,
             'bg-primary':edadMinima?.value > 7 && edadMinima?.value < 13,
              'bg-success':edadMinima?.value <= 7
-            }"> +{{ edadMinima ? edadMinima.value : 'Edad mínima' }}</small>
+            }"> +{{ edadMinima.value ? edadMinima.value : 'Edad mínima' }}</small>
             </div>
           </div>
         </div>

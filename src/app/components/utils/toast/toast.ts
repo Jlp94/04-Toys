@@ -1,7 +1,6 @@
 import {Component, inject, TemplateRef} from '@angular/core';
-import {NgbToast, NgbTooltip} from '@ng-bootstrap/ng-bootstrap';
+import {NgbToast} from '@ng-bootstrap/ng-bootstrap';
 import {ToastService} from '../../../services/toast-service';
-import {NgTemplateOutlet} from '@angular/common';
 
 @Component({
   selector: 'app-toast',
